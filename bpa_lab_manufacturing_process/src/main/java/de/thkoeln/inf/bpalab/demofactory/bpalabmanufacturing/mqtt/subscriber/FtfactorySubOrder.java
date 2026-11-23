@@ -7,7 +7,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import de.thkoeln.inf.bpalab.demofactory.bpalabmanufacturing.mqtt.FtfactoryMQTTClient;
 import de.thkoeln.inf.bpalab.demofactory.bpalabmanufacturing.mqtt.CloudTopics;
 import de.thkoeln.inf.bpalab.demofactory.bpalabmanufacturing.camunda.message.OrderShippedMessage;
-import io.camunda.zeebe.client.ZeebeClient;
+import io.camunda.client.CamundaClient;
 import jakarta.annotation.PostConstruct;
 import org.eclipse.paho.client.mqttv3.MqttMessage;
 import org.slf4j.Logger;
@@ -33,7 +33,7 @@ public class FtfactorySubOrder implements ISubscriber {
 	private CloudTopics cloudTopics;
 
 	@Autowired
-	private ZeebeClient ftfactoryZEEBEClient;
+	private CamundaClient ftfactoryCamundaClient;
 
 	public FtfactorySubOrder() {
 	}
@@ -135,7 +135,7 @@ public class FtfactorySubOrder implements ISubscriber {
 			sendVariables.put("ts", getTs());
             sendVariables.put("processOrderReference", getProcessOrderReference());
 
-			ftfactoryZEEBEClient.newPublishMessageCommand()
+			ftfactoryCamundaClient.newPublishMessageCommand()
 									.messageName(orderShippedMessage.getReplyMessageName())
 									.correlationKey(orderShippedMessage.getReplyMessageCorrelationValue())
 									.variables(sendVariables)

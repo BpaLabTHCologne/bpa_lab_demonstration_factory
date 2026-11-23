@@ -34,7 +34,7 @@ manufactureOrderCorrelation</bpmn:text>
     <bpmn:boundaryEvent id="TimerBound5minReceiveMqttOrderShipped" name="5min" attachedToRef="MsgRecMqttOrderShipped">
       <bpmn:outgoing>Flow_1bhxluw</bpmn:outgoing>
       <bpmn:timerEventDefinition id="TimerEventDefinition_1rvl89y">
-        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT2M</bpmn:timeDuration>
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT5M</bpmn:timeDuration>
       </bpmn:timerEventDefinition>
     </bpmn:boundaryEvent>
     <bpmn:sequenceFlow id="Flow_1pp6s8h" name="BikeComponent not available&#10;" sourceRef="XSplitComponentAvailable" targetRef="HumPromptToStore">
